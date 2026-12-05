@@ -1,0 +1,8 @@
+{
+  "version": 3,
+  "routes": [
+    { "src": "^/$", "dest": "/index.html" },
+    { "handle": "filesystem" },
+    { "src": "^/(?:login|dashboard|proyectos|revisiones|publicaciones|contenido|plantillas|multimedia)(?:/.*)?$", "dest": "/index.html" }
+  ]
+}

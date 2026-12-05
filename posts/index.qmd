@@ -1,0 +1,101 @@
+---
+title: ""
+pagetitle: "Artículos y proyectos"
+author: ""
+format:
+  html:
+    body-classes: content-catalog
+    title-block-style: none
+listing:
+  id: articulos
+  contents: "*/index.qmd"
+  type: grid
+  sort: "date desc"
+  sort-ui: [date, title]
+  filter-ui: true
+  categories: true
+  grid-columns: 3
+  fields: [image, title, date, categories, description]
+toc: false
+---
+::: {.catalog-intro}
+
+[BLOG TÉCNICO]{.eyebrow}
+
+# Artículos y proyectos
+
+Artículos sobre desarrollo, tecnología e innovación digital. Busca por tema, elige una categoría o cambia la ordenación por título o fecha.
+
+:::
+
+## Artículos
+
+::: {#articulos}
+:::
+
+## Proyecto
+
+:::::: {#contenido .catalog-grid}
+
+::::: {#proyecto-puravida .catalog-card}
+
+::: {.catalog-image}
+:::
+
+:::: {.catalog-card-body}
+
+[Proyecto]{.catalog-category}
+
+::: {.catalog-meta}
+Proyecto integrador
+:::
+
+## PuraVida {.catalog-title}
+
+::: {.catalog-description}
+Aplicación web MVP para digitalizar la operación diaria de una fonda local ubicada en Suchiapa, Chiapas.
+:::
+
+::: {.catalog-tags}
+#react #springboot #mysql
+:::
+
+[Ver proyecto →](../proyectos/puravida/index.qmd){.catalog-link}
+
+::::
+
+:::::
+
+::::::
+
+```{=html}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const controls = document.querySelector("#listing-articulos .listing-actions-group");
+  const categories = [...document.querySelectorAll(".quarto-listing-category [data-category]")];
+  if (!controls) return;
+  controls.querySelector(".quarto-listing-filter input")?.setAttribute("aria-label", "Buscar artículos");
+  for (const card of document.querySelectorAll("#listing-articulos [data-categories]")) {
+    const marker = card.querySelector(".listing-item-img-placeholder");
+    if (!marker || !card.dataset.categories) continue;
+    const palette = ["aqua", "lago", "petroleo", "cielo", "pizarra"];
+    const index = [...card.dataset.categories].reduce((sum, char) => sum + char.charCodeAt(0), 0);
+    marker.classList.add("miniatura-" + palette[index % palette.length]);
+  }
+  if (!categories.length) return;
+  const select = document.createElement("select");
+  select.className = "form-select catalog-category-select";
+  select.setAttribute("aria-label", "Categoría");
+  for (const item of categories) {
+    const label = item.firstChild.textContent.trim();
+    select.add(new Option(item.dataset.category ? label : "Todas las categorías", item.dataset.category));
+    if (item.classList.contains("active")) select.value = item.dataset.category;
+  }
+  select.addEventListener("change", () => {
+    categories.find(item => item.dataset.category === select.value)?.click();
+  });
+  controls.prepend(select);
+  document.body.classList.add("catalog-controls-ready");
+});
+</script>
+```

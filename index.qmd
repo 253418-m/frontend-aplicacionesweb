@@ -1,0 +1,10 @@
+---
+title: "Miguel Molina"
+description: "Blog técnico y portafolio académico de Miguel Angel Ramirez Molina."
+title-block-style: none
+---
+
+# Blog y portafolio
+
+[Leer el blog](posts/index.qmd) · [Sobre mí](about.qmd) · [Proyecto PuraVida](proyectos/puravida/index.qmd)
+

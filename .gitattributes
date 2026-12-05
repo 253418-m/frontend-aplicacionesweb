@@ -1,0 +1,9 @@
+# Las huellas públicas se calculan sobre los bytes exactos del checkout.
+/index.qmd -text
+/about.qmd -text
+/_quarto.yml -text
+/styles.css -text
+/.nojekyll -text
+/posts/** -text
+/proyectos/** -text
+/images/** -text
